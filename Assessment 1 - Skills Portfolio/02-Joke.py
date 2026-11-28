@@ -1,4 +1,4 @@
-# CODELAB ASSESSMENT - Exercise 1 
+# CODELAB ASSESSMENT - Exercise 2
 # By Hanz Athane Iñigo G. Muñoz / Cyber Security Y2 G1
 import random
 import tkinter as tk

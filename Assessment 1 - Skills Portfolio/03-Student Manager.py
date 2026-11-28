@@ -10,6 +10,22 @@ root = tk.Tk()
 root.title("Student Manager")
 root.resizable(False, False)
 root.geometry("1080x720")
+root.option_add("*Toplevel.background", "#202030")
+root.option_add("*Toplevel*Label.background", "#202030") 
+root.option_add("*Toplevel*Label.foreground", "white")
+root.option_add("*Toplevel*Label.font", "Cambria 12")
+
+root.option_add("*Toplevel*Entry.background", "#2c2c44")
+root.option_add("*Toplevel*Entry.foreground", "white")
+root.option_add("*Toplevel*Entry.insertBackground", "white")
+root.option_add("*Toplevel*Entry.font", "Cambria 12")
+
+root.option_add("*Toplevel*Button.background", "#323350")
+root.option_add("*Toplevel*Button.foreground", "white")
+root.option_add("*Toplevel*Button.activeBackground", "#40406a")
+root.option_add("*Toplevel*Button.activeForeground", "white")
+root.option_add("*Toplevel*Button.font", "Cambria 11")
+# edits the Toplevels to be the same look as the buttons
 
 # JSON_FILE is used to read the .json file so the data can be accessed
 JSON_FILE = "studentMarks.json"
@@ -64,7 +80,7 @@ def create_entries(window, labels):
         create_entry = tk.Entry(window)
         create_entry.pack() # pack stacks each widget underneath the one before it
         entries.append(create_entry)
-    return # returns the list of entry boxes so the functions can read what the user has inputted into the entrybox
+    return entries # returns the list of entry boxes so the functions can read what the user has inputted into the entrybox
 
 # this function turns the entry boxes into one record, but None if the data isn't valid
 def get_record(entries):
@@ -93,7 +109,7 @@ FORM_LABELS = [
 def show_add():
     add_menu = tk.Toplevel(root)
     add_menu.title("Add Student")
-    add_menu.geometry("400x350")
+    add_menu.geometry("400x400")
     add_menu.resizable(False, False)
     entries = create_entries(add_menu, FORM_LABELS)
 
@@ -111,7 +127,7 @@ def show_add():
             show("STUDENT ADDED:\n\n" + library(students[-1])) # shows the recently added student in the whitearea (plot twist its actually black)
             add_menu.destroy() # this closes the popup
 
-    tk.Button(add_menu, text="Add Student", command=add).pack(pady=20)
+    tk.Button(add_menu, text="ADD STUDENT", command=add).pack(pady=20)
 
 # this functions opens a Toplevel popup when you click delete, allowing the user to delete a student record
 def show_delete():
@@ -135,13 +151,13 @@ def show_delete():
             show("Student deleted") # shows a deleted text to the whitearea (actually black)
             delete_menu.destroy() # closes the popup
 
-    tk.Button(delete_menu, text="Delete Student", command=delete).pack(pady=20)
+    tk.Button(delete_menu, text="DELETE STUDENT", command=delete).pack(pady=20)
 
 # this function opens a Toplevel popup when you click update, allowing the user to update a student's record
 def show_update():
     update_menu = tk.Toplevel(root)
     update_menu.title("Update Student")
-    update_menu.geometry("400x425")
+    update_menu.geometry("400x450")
     update_menu.resizable(False, False)
     tk.Label(update_menu, text="Enter the number of the student to update, \n type their new details in").pack(pady=(10, 0))
     entries = create_entries(update_menu, FORM_LABELS)
@@ -162,7 +178,7 @@ def show_update():
             show("STUDENT UPDATED:\n\n" + library(students[i])) # shows which student got updated into the whitearea (again its black (running joke funny))
             update_menu.destroy() # closes the popup
 
-    tk.Button(update_menu, text="Update Student", command=update).pack(pady=20)
+    tk.Button(update_menu, text="UPDATE STUDENT", command=update).pack(pady=20)
 
 # the grade for each student, it returns the letter corresponding with the number of the student
 def grade(percentage):
@@ -233,7 +249,7 @@ def show_individual():
                 return # if the student is found, it ends here
         result_label.config(text="Student is Not Found") # line is outside of the loop, which only shows if no students are found
 
-    search_button = tk.Button(individualmenu, text="Search", command=search)
+    search_button = tk.Button(individualmenu, text="SEARCH", command=search)
     search_button.place(relx=0.5, rely=0.3, anchor="center")
 
 #These functions are used for sorting the HIGHEST and LOWEST scored students, along with a system that organizes it alphabetically
@@ -261,7 +277,7 @@ def show_sort():
     sort_menu.geometry("400x350")
     sort_menu.resizable(False, False)
 
-    sort_title = tk.Label(sort_menu, text="Sort the Data:", font=("Arial", 12))
+    sort_title = tk.Label(sort_menu, text="Sort the Data:", font=("Cambria", 12))
     sort_title.place(relx=0.5, rely=0.1, anchor="center")
 
 # a system that makes it so the popup is played out then destroyed whenever the user clicks on a button
@@ -279,22 +295,22 @@ def show_sort():
 
 # the actual app/software
 mainmenu = tk.Frame(root, width=1080, height=720, bg="#202030")
-title = tk.Label(mainmenu, text="The Library's Student Records", font =("arial", 25), fg="white", bg="#202030")
-title.place(relx=0.5, rely=0.1, anchor="center")
-whitearea = tk.Text(mainmenu, bg="#0C0C0C", fg="white", state=tk.DISABLED) # whitearea is mentioned alot in the functions, it is used to display all the necessary information
+title = tk.Label(mainmenu, text="The Library's Student Records", font=("Cambria", 25), fg="white", bg="#202030",)
+title.place(relx=0.5, rely=0.13, anchor="center")
+whitearea = tk.Text(mainmenu, bg="#0C0C0C", fg="white", state=tk.DISABLED,) # whitearea is mentioned alot in the functions, it is used to display all the necessary information
 whitearea.place (relx=0.5, rely=0.6, anchor="center", width= 800, height=450)
-view_all = tk.Button(mainmenu, text="View all Students", command=show_allstudents)
-view_all.place(relx=0.2, rely=0.2, anchor="center")
-individual = tk.Button(mainmenu, text="View Individual Students", command=show_individual)
-individual.place(relx=0.4, rely=0.2, anchor="center")
-sort_button = tk.Button(mainmenu, text="SORT", command=show_sort)
-sort_button.place(relx=0.6, rely=0.2, anchor="center")
-add_button = tk.Button(mainmenu, text="ADD", command=show_add)
-add_button.place(relx=0.2, rely=0.9, anchor="center")
-update_button = tk.Button (mainmenu, text="UPDATE", command=show_update)
-update_button.place(relx=0.3, rely=0.9, anchor="center")
-delete_button = tk.Button(mainmenu, text="DELETE", command=show_delete)
-delete_button.place(relx=0.4, rely=0.9, anchor="center")
+view_all = tk.Button(mainmenu, text="VIEW ALL", font=("Cambria", 11), bg="#323350", fg="white", command=show_allstudents)
+view_all.place(x=140, y=203, width=150, height=32, anchor="sw")
+individual = tk.Button(mainmenu, text="VIEW INDIVIDUAL", font=("Cambria", 11), bg="#323350", fg="white", highlightthickness=2, highlightbackground="#40406a", command=show_individual)
+individual.place(x=300, y=203, width=150, height=32, anchor="sw")
+sort_button = tk.Button(mainmenu, text="SORT", font=("Cambria", 11), bg="#323350", fg="white", highlightthickness=2, highlightbackground="#40406a", command=show_sort)
+sort_button.place(x=460, y=203, width=150, height=32, anchor="sw")
+add_button = tk.Button(mainmenu, text="ADD", font=("Cambria", 11,"bold"), bg="#2b2c45", fg="#2aa865", highlightthickness=2, highlightbackground="#40406a", command=show_add)
+add_button.place(x=650, y=661, width=90, height=28, anchor="nw")
+update_button = tk.Button(mainmenu, text="UPDATE", font=("Cambria", 11, "bold"), bg="#2b2c45", fg="#5fc2d7", highlightthickness=2, highlightbackground="#40406a", command=show_update)
+update_button.place(x=750, y=661, width=90, height=28, anchor="nw")
+delete_button = tk.Button(mainmenu, text="DELETE", font=("Cambria", 11, "bold"), bg="#2b2c45", fg="#b62938", highlightthickness=2, highlightbackground="#40406a", command=show_delete)
+delete_button.place(x=850, y=661, width=90, height=28, anchor="nw")
 mainmenu.place(x=0, y=0)
 
 
