@@ -132,12 +132,13 @@ def checkAnswer():
     if questionNumber.get() == 10: # limits the questions to 10, and shows the user's final score along with a back button and a restart button
         scorelabel.destroy()
         scorelabel = tk.Label(easy, text=f"Final score: {score.get()}\n {rankings(score.get())}", font=("Fixedsys", 20), fg="black")
-        scorelabel.place(relx=0.5, rely=0.68, anchor="center")
+        scorelabel.place(relx=0.5, rely=0.65, anchor="center")
         restartbutton = tk.Button(easy, text="Restart?", font=("Fixedsys", 20), fg="#5f91db", bg="#040825", command=Restart)
         restartbutton.place(relx=0.5, rely=0.8, anchor="center")
         backbutton = tk.Button(easy, text="Back", font=("Fixedsys", 20,), fg="#5f91db", bg="#040825", command=Back)
         backbutton.place(relx=0.5, rely=0.9, anchor="center")
         questionNumber.set(11) # 11 means the questions are finished
+        resultlabel.destroy()
     else: generateQuestion() # if its not 11, generate more questions to be answered
 
 # This function runs when the restart button is clicked, and resets everything to be answered again
@@ -210,12 +211,13 @@ def checkAnswer2():
     if questionNumber.get() == 10:
         scorelabel2.destroy()
         scorelabel2 = tk.Label(moderate, text=f"Final score: {score.get()}\n {rankings(score.get())}", font=("Fixedsys", 20), fg="black")
-        scorelabel2.place(relx=0.5, rely=0.7, anchor="center")
+        scorelabel2.place(relx=0.5, rely=0.65, anchor="center")
         restartbutton2 = tk.Button(moderate, text="Restart?", font=("Fixedsys", 20), fg="#5f91db", bg="#040825", command=Restart2)
         restartbutton2.place(relx=0.5, rely=0.8, anchor="center")
         backbutton = tk.Button(moderate, text="Back", font=("Fixedsys", 20,), fg="#5f91db", bg="#040825", command=Back2)
         backbutton.place(relx=0.5, rely=0.9, anchor="center")
         questionNumber.set(11)
+        resultlabel2.destroy()
     else: generateQuestion2()
 
 #please refer to easy difficulty's functions :)
@@ -286,12 +288,13 @@ def checkAnswer3():
     if questionNumber.get() == 10:
         scorelabel3.destroy()
         scorelabel3 = tk.Label(advanced, text=f"Final score: {score.get()}\n {rankings(score.get())}", font=("Fixedsys", 20), fg="black")
-        scorelabel3.place(relx=0.5, rely=0.7, anchor="center")
+        scorelabel3.place(relx=0.5, rely=0.65, anchor="center")
         restartbutton3 = tk.Button(advanced, text="Restart?", font=("Fixedsys", 20), fg="#5f91db", bg="#040825", command=Restart3)
         restartbutton3.place(relx=0.5, rely=0.8, anchor="center")
         backbutton = tk.Button(advanced, text="Back", font=("Fixedsys", 20,), fg="#5f91db", bg="#040825", command=Back3)
         backbutton.place(relx=0.5, rely=0.9, anchor="center")
         questionNumber.set(11)
+        resultlabel3.destroy()
     else: generateQuestion3()
 
 #please refer to easy difficulty's functions :)
