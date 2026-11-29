@@ -130,6 +130,8 @@ def checkAnswer():
         resultlabel.place(relx=0.5, rely=0.6, anchor="center")
     givenAnswer.set("")
     if questionNumber.get() == 10: # limits the questions to 10, and shows the user's final score along with a back button and a restart button
+        if score.get() >= 50:
+            menu.itemconfig(badge_easy, state="normal")
         scorelabel.destroy()
         scorelabel = tk.Label(easy, text=f"Final score: {score.get()}\n {rankings(score.get())}", font=("Fixedsys", 20), fg="black")
         scorelabel.place(relx=0.5, rely=0.65, anchor="center")
@@ -209,6 +211,8 @@ def checkAnswer2():
         resultlabel2.place(relx=0.5, rely=0.6, anchor="center")
     givenAnswer.set("")
     if questionNumber.get() == 10:
+        if score.get() >= 50:
+            menu.itemconfig(badge_moderate, state="normal")
         scorelabel2.destroy()
         scorelabel2 = tk.Label(moderate, text=f"Final score: {score.get()}\n {rankings(score.get())}", font=("Fixedsys", 20), fg="black")
         scorelabel2.place(relx=0.5, rely=0.65, anchor="center")
@@ -286,6 +290,8 @@ def checkAnswer3():
         resultlabel3.place(relx=0.5, rely=0.6, anchor="center")
     givenAnswer.set("")
     if questionNumber.get() == 10:
+        if score.get() >= 50:
+            menu.itemconfig(badge_advanced, state="normal")
         scorelabel3.destroy()
         scorelabel3 = tk.Label(advanced, text=f"Final score: {score.get()}\n {rankings(score.get())}", font=("Fixedsys", 20), fg="black")
         scorelabel3.place(relx=0.5, rely=0.65, anchor="center")
@@ -343,6 +349,13 @@ def musictoggle(): # the function for toggling the music ON/OFF
     for b in musicbuttons:
             b.config(text="Mute Music" if music_on else "Play Music")
 
+def badges(path, size=(100, 100)):
+    img = Image.open(path).resize(size)
+    return ImageTk.PhotoImage(img)
+easy_badge = badges("Assessment 1 - Skills Portfolio/A1 - Resources/Bronze_Goblet.webp")
+moderate_badge = badges("Assessment 1 - Skills Portfolio/A1 - Resources/Silver_Goblet.webp")
+advanced_badge = badges("Assessment 1 - Skills Portfolio/A1 - Resources/Gold_Goblet.webp")
+
 
 #USER INTERFACE
 
@@ -359,6 +372,9 @@ moderatebutton = tk.Button(menu, text="Moderate", font=("Fixedsys", 20,), fg="#e
 moderatebutton.place(relx=0.5, rely=0.6, anchor="center")
 advancedbutton = tk.Button(menu, text="Advanced", font=("Fixedsys", 20,), fg="#eb1428", bg="#040825", command=startadvanced)
 advancedbutton.place(relx=0.75, rely=0.6, anchor="center")
+badge_easy = menu.create_image(747, 620, image=easy_badge, state="hidden")
+badge_moderate = menu.create_image(867, 620, image=moderate_badge, state="hidden")
+badge_advanced = menu.create_image(991, 620, image=advanced_badge, state="hidden")
 menu.place(x=0, y=0)
 
 #easy frame, includes the heading, question itself, an entrybox, a submit button, results, and a score button
