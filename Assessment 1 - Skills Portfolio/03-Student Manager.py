@@ -4,7 +4,6 @@
 import tkinter as tk
 from tkinter import messagebox
 import json
-import os 
 
 #the main variables
 root = tk.Tk()

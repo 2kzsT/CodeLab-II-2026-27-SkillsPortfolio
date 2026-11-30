@@ -1,6 +1,10 @@
 # CODELAB ASSESSMENT - Exercise 2
 # By Hanz Athane Iñigo G. Muñoz / Cyber Security Y2 G1
 # Tutor - Sir Febin
+
+# !!! BEFORE EVERYTHING !!!
+# !!! The user must run this command in command prompt or vscode terminal first and install: pip install pillow
+
 import random, winsound
 import tkinter as tk
 from PIL import Image, ImageTk
